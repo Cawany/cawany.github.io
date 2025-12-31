@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Um presente para você 🎁</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #836ac4, #c89cee);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      max-width: 420px;
+      width: 90%;
+    }
+
+    .gift {
+      font-size: 80px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gift:hover {
+      transform: scale(1.15);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #777;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .hint.hidden {
+      opacity: 0;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 18px;
+      line-height: 1.5;
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      white-space: pre-line;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .message.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gift" id="gift">🎁</div>
+    <div class="hint" id="hint">Clique no presente</div>
+
+    <div class="message" id="mensagem">
+      Seremos donos do nosso amanhã, se estivermos unidos<br>
+      Em sintonia com os nossos sonhos mesmo se não formos iguais<br>
+      Pois não somos iguais
+    </div>
+  </div>
+
+  <script>
+    // Seleciona os elementos do DOM
+    const giftElement = document.getElementById('gift');
+    const messageElement = document.getElementById('mensagem');
+    const hintElement = document.getElementById('hint');
+    
+    // Variável para controlar se a mensagem está visível
+    let mensagemVisivel = false;
+
+    // Adiciona o evento de clique no presente
+    giftElement.addEventListener('click', function() {
+      // Alterna o estado da mensagem
+      mensagemVisivel = !mensagemVisivel;
+      
+      if (mensagemVisivel) {
+        // Mostra a mensagem
+        messageElement.classList.add('visible');
+        hintElement.classList.add('hidden');
+        
+        // Efeito visual no presente
+        giftElement.style.transform = 'scale(1.1)';
+      } else {
+        // Esconde a mensagem
+        messageElement.classList.remove('visible');
+        
+        // Mostra a dica novamente após um pequeno delay
+        setTimeout(() => {
+          hintElement.classList.remove('hidden');
+        }, 300);
+        
+        // Efeito visual no presente
+        giftElement.style.transform = 'scale(1)';
+      }
+      
+      // Efeito de "pulsar" no presente
+      giftElement.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        giftElement.style.transform = mensagemVisivel ? 'scale(1.1)' : 'scale(1)';
+      }, 150);
+    });
+  </script>
+</body>
+</html>
